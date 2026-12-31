@@ -148,11 +148,8 @@ object ShizukuShell {
             }
             args = serviceArgs
             connection = serviceConnection
-            binding = Shizuku.bindUserService(serviceArgs, serviceConnection)
-            if (!binding) {
-                args = null
-                connection = null
-            }
+            Shizuku.bindUserService(serviceArgs, serviceConnection)
+            binding = true
         } catch (e: Throwable) {
             binding = false
             args = null

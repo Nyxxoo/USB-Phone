@@ -101,7 +101,7 @@ class MainActivity : Activity() {
         root.addView(nav)
     }
 
-    private fun showHome() = render(
+    private fun showHome(): Unit = render(
         "HOME",
         HomeScreen(
             this,
@@ -160,7 +160,7 @@ class MainActivity : Activity() {
         )
     }
 
-    private fun showRecord() = render(
+    private fun showRecord(): Unit = render(
         "RECORD",
         RecordScreen(
             this,
@@ -171,7 +171,7 @@ class MainActivity : Activity() {
         )
     )
 
-    private fun showDiagnostics() = render("DIAGNOSTICS", DiagScreen(this))
+    private fun showDiagnostics(): Unit = render("DIAGNOSTICS", DiagScreen(this))
 
     private fun play(recording: Recording) {
         runCatching {
