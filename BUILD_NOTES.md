@@ -1,5 +1,7 @@
-Build notes:
-- Preserved AGP 8.7.3, Kotlin 2.0.21, compileSdk 35, minSdk 29, targetSdk 35.
-- Preserved the existing workflow; no Android SDK setup step was changed.
-- No XML layouts, Compose, AppCompat, Material, Hilt, Room, or external repositories.
-- The recording implementation is a first-pass on-device implementation and requires real-device verification. It must not be described as validated until built and tested on Android.
+Build notes for 0.3.0:
+- AGP 8.7.3, Kotlin 2.0.21, compileSdk 35, minSdk 29, targetSdk 35, jvmTarget 17: unchanged.
+- AIDL is enabled (`buildFeatures { aidl = true }`) and `app/src/main/aidl/com/volty/drive/IShellService.aidl` is the only AIDL source.
+- Dependencies: core-ktx, documentfile, kotlinx-coroutines-android (declared, not used yet), shizuku api + provider.
+- No Compose, no XML layouts, no Hilt, no Room, no MANAGE_EXTERNAL_STORAGE.
+- `.github/workflows/build-apk.yml` and `.gitignore` are untouched.
+- The recording path is a first pass written against the documented APIs; it has not been run on a phone yet, so it must not be described as validated until it records and plays back on a device.
